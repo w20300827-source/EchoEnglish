@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self' data:; media-src 'self' blob: data:; worker-src 'self' blob:; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Echo 英语</title>
+<link rel="icon" href="logo.svg">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="parts.css">
+<link rel="stylesheet" href="responsive.css">
+<link rel="stylesheet" href="chat.css">
+<script defer src="icons.js"></script>
+<script defer src="audio.js"></script>
+<script defer src="app.js"></script>
+<script defer src="chat.js"></script>
+</head>
+<body class="chatting">
+<section id="chat" aria-label="和 Mia 聊天">
+  <aside class="rail" aria-label="Echo 英语">
+    <div class="rail-brand" title="Echo 英语"><img src="logo.svg" alt="Echo 英语"></div>
+    <div class="rail-tabs">
+      <button data-page="chat" aria-current="page" title="英语聊天"><i data-i="chat"></i>聊天</button>
+      <button data-page="practice" title="单句精练"><i data-i="wave"></i>精练</button>
+      <button data-page="history" title="练习记录"><i data-i="clock"></i>记录</button>
+      <button data-page="favorites" title="我的收藏"><i data-i="bookmark"></i>收藏</button>
+    </div>
+    <button id="railSettings" title="练习设置"><i data-i="settings"></i>设置</button>
+  </aside>
+  <div class="thread">
+    <div class="chat-head">
+      <button class="partner" id="partnerInfo" title="查看语伴资料">
+        <div class="avatar"><img src="mia.svg" alt=""><span></span></div>
+        <div class="partner-info"><div><b>Mia</b><span class="ai-tag">AI 语伴</span></div><span class="partner-status" id="chatStatus">正在连接本地语伴…</span></div>
+      </button>
+      <div class="chat-tools">
+        <button class="chat-auto" id="chatAuto" role="switch" aria-checked="true" title="自动朗读"><i data-i="volume"></i><span>自动朗读</span><span class="switch"></span></button>
+        <span class="chat-divider"></span>
+        <button class="chat-icon" id="chatSearch" title="搜索聊天记录" aria-label="搜索聊天记录"><i data-i="search"></i></button>
+        <button class="chat-icon" id="chatMore" title="聊天菜单" aria-label="聊天菜单" aria-haspopup="menu" aria-expanded="false"><i data-i="more"></i></button>
+      </div>
+      <div id="chatMenu" class="chat-menu" hidden>
+        <button id="newSubject"><i data-i="rotate"></i>换个话题</button>
+        <button id="showBilingual" role="switch" aria-checked="false"><i data-i="translate"></i>始终显示中文<span class="switch"></span></button>
+        <button id="choosePaper"><i data-i="landscape"></i>聊天背景</button>
+        <button id="chatSettings"><i data-i="settings"></i>练习设置</button>
+        <button id="clearChat" class="erase"><i data-i="trash"></i>清空聊天记录</button>
+      </div>
+    </div>
+    <div id="chatFind" hidden>
+      <i data-i="search"></i><input type="search" id="chatQuery" maxlength="100" aria-label="搜索对话" placeholder="搜索英文、中文或讲解">
+      <span id="chatMatches"></span><button id="olderHit" class="chat-icon" title="上一条"><i data-i="up"></i></button><button id="newerHit" class="chat-icon" title="下一条"><i data-i="down"></i></button>
+      <button id="closeFind" class="chat-icon" aria-label="关闭搜索"><i data-i="close"></i></button>
+    </div>
+    <div class="chat-wall" id="chatWall" data-bg="mint">
+      <div id="chatScroll" tabindex="0" aria-label="聊天记录">
+        <div id="messages" role="log" aria-live="polite" aria-relevant="additions"></div>
+      </div>
+      <div class="compose-wrap">
+        <button id="jumpDown" class="chat-icon" title="回到最新消息" hidden><i data-i="down"></i></button>
+        <div class="chat-shortcuts">
+          <button id="learnSwitch" role="switch" aria-checked="true" title="切换为只聊天"><i data-i="spark"></i><span>边聊边学</span><i data-i="down"></i></button>
+          <button id="sentencePrompt" title="请 Mia 发一句可以跟读的英语"><i data-i="quote"></i>给我一句英文</button>
+          <button id="changeTopic" title="发起另一个话题"><i data-i="rotate"></i>换个话题</button>
+          <div id="learnMenu" class="chat-menu" hidden>
+            <button id="learnMode"><i data-i="spark"></i><span>边聊边学<small>英文回复，并讲解你的表达</small></span><i data-i="check"></i></button>
+            <button id="talkMode"><i data-i="chat"></i><span>只聊天<small>用英语聊天，按需查看中文</small></span><i data-i="check"></i></button>
+          </div>
+        </div>
+        <div id="composeNote" hidden><i data-i="mic"></i><span></span><button id="resetSend" class="chat-icon" aria-label="取消当前选择"><i data-i="close"></i></button></div>
+        <div class="chat-composer" id="chatComposer">
+          <div class="chat-input">
+            <button id="addToChat" class="chat-icon" title="导入录音或选择练习方式" aria-label="更多输入方式" aria-haspopup="menu"><i data-i="paperclip"></i></button>
+            <textarea id="chatText" rows="1" maxlength="480" placeholder="发消息，中文、英文都可以…" aria-label="发消息给 Mia" spellcheck="false"></textarea>
+            <button id="emoji" class="chat-icon" title="表情" aria-label="选择表情"><i data-i="smile"></i></button>
+            <div class="chat-menu" id="emojiList" hidden></div>
+            <div class="chat-menu" id="attachMenu" hidden>
+              <button id="chatImport"><i data-i="recording"></i>导入录音</button>
+              <button data-special="word"><i data-i="word"></i>词语讲解</button>
+              <button data-special="translate"><i data-i="translate"></i>翻成英文</button>
+              <button data-special="correct"><i data-i="correct"></i>英文纠正</button>
+            </div>
+            <input id="chatFile" type="file" hidden accept=".wav,.mp3,.m4a,.flac,.ogg,.webm,audio/*">
+            <div id="voiceBar" hidden>
+              <button id="cancelVoice" class="chat-icon" title="取消录音" aria-label="取消录音"><i data-i="trash"></i></button>
+              <span class="live-dot"></span><span id="chatTimer">00:00</span><div class="live-wave" aria-hidden="true"></div><span id="chatMicState" role="status">正在录音</span>
+            </div>
+          </div>
+          <button id="chatSend" class="send-round" title="开始录音（空格键）" aria-label="开始录音"><i data-i="mic"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<dialog id="profile" class="sheet profile">
+  <button class="chat-icon close-profile" data-close aria-label="关闭资料"><i data-i="close"></i></button>
+  <img src="mia.svg" alt="Mia"><h2>Mia</h2>
+  <p>AI 英语语伴 · 美式英语</p>
+  <div class="about">你可以直接和我聊天，也可以中英文混着说。我会用英文回复，陪你练更自然的表达。点语音能跟读，点「译文」能看中文。</div>
+  <button class="primary" data-close>继续聊天</button>
+</dialog>
+<dialog id="papers" class="sheet">
+  <div class="dialog-head"><h2>聊天背景</h2><button class="round-icon" data-close aria-label="关闭背景设置"><i data-i="close"></i></button></div>
+  <div class="wall-options">
+    <button data-bg="mint"><span></span>薄荷绿</button>
+    <button data-bg="sky"><span></span>晴空蓝</button>
+    <button data-bg="peach"><span></span>杏仁粉</button>
+    <button data-bg="lilac"><span></span>浅丁香</button>
+  </div>
+</dialog>
+<header class="top">
+  <div class="top-inner">
+    <button class="brand" data-page="chat" aria-label="Echo 英语首页"><img src="logo.svg" alt=""><span>Echo</span><b>英语</b></button>
+    <nav aria-label="主导航">
+      <button data-page="chat"><i data-i="chat"></i>英语聊天</button>
+      <button data-page="practice" aria-current="page"><i data-i="wave"></i>单句精练</button>
+      <button data-page="history"><i data-i="clock"></i>练习记录</button>
+      <button data-page="favorites"><i data-i="bookmark"></i>我的收藏</button>
+    </nav>
+    <div class="tools">
+      <button class="engine" id="engine" data-state="loading" title="查看本地运行状态"><span class="dot"></span><span>正在准备</span></button>
+      <span class="divider"></span>
+      <button class="config" id="settingsBtn" aria-label="打开设置" title="设置"><i data-i="settings"></i><span>设置</span></button>
+    </div>
+  </div>
+</header>
+<main>
+  <section id="practice" aria-label="口语练习">
+    <div class="hero" id="hero">
+      <div class="hero-art"></div>
+      <button id="autoToggle" role="switch" aria-checked="true"><i data-i="volume"></i>自动朗读<span class="switch"></span></button>
+      <div class="intro">
+        <h1>今天，想说点什么？</h1>
+        <p>英文、中文、中英混着说，都能听到地道的英文表达。</p>
+      </div>
+      <div class="recorder">
+        <div class="mic-row">
+          <div class="wave left" aria-hidden="true"></div>
+          <button type="button" id="mic" class="mic" aria-label="开始录音" title="开始录音（空格键）"><i data-i="mic"></i></button>
+          <div class="wave right" aria-hidden="true"></div>
+        </div>
+        <div class="rec-status" aria-live="polite"><strong id="recLabel">点击麦克风开始说话</strong><button id="cancelRecord" class="link" hidden>取消</button></div>
+      </div>
+      <div class="compose" id="compose">
+        <button id="modeBtn" aria-label="选择练习方式" aria-haspopup="menu" aria-expanded="false"><i data-i="spark"></i><span>智能识别</span><i data-i="down"></i></button>
+        <div id="modeMenu" class="menu" role="menu" hidden></div>
+        <span class="divider"></span>
+        <textarea rows="1" id="input" placeholder="也可以在这里输入一句话或一个词…" maxlength="480" spellcheck="false" aria-label="练习内容"></textarea>
+        <button id="contextBtn" class="round-icon" title="补充想表达的意思或语境" aria-label="补充语境"><i data-i="context"></i></button>
+        <button id="send" title="提交（回车键）" aria-label="提交练习" disabled><i data-i="arrowUp"></i></button>
+      </div>
+    </div>
+    <div class="examples-heading">
+      <h2>试试这样说</h2>
+      <button class="link" id="refresh"><i data-i="rotate"></i>换一组</button>
+    </div>
+    <div id="examples" class="examples"></div>
+    <div class="hints">
+      <span><kbd>Space</kbd> 开始或结束录音</span>
+      <span><kbd>Enter</kbd> 发送文字</span>
+      <span><kbd>Esc</kbd> 停止播放或取消录音</span>
+      <button id="chooseClip" class="link" type="button" title="从电脑导入 60 秒以内的录音"><i data-i="recording"></i>导入录音</button>
+      <input id="clipFile" type="file" hidden accept=".wav,.mp3,.m4a,.flac,.ogg,.webm,audio/*">
+    </div>
+  </section>
+  <section id="lesson" hidden aria-label="练习反馈">
+    <div class="section-title">
+      <button id="back" class="link"><i data-i="left"></i><span>返回练习</span></button>
+      <button class="primary small" id="next"><i data-i="plus"></i>新练习</button>
+    </div>
+    <div class="lesson-layout">
+      <aside class="original panel">
+        <div class="aside-art">
+          <button id="reRecord" aria-label="再说一句" class="mic compact"><i data-i="mic"></i></button>
+          <div>再说一句</div>
+        </div>
+        <div class="original-inner">
+          <div class="row-heading"><span>你说的是</span><button id="replayOriginal" class="link" hidden><i data-i="play"></i>听原声</button></div>
+          <p id="originalText" class="original-text"></p>
+          <p id="originalContext" class="context-line" hidden></p>
+          <button id="edit" class="outline"><i data-i="edit"></i>修改原句或补充本意</button>
+          <div id="quickMode" class="mode-change"></div>
+        </div>
+      </aside>
+      <article class="answer panel" id="answer">
+        <div class="answer-head">
+          <div class="answer-kind"><i data-i="spark"></i><span id="kind">地道说法</span><span id="verdict" hidden></span></div>
+          <div class="actions">
+            <button class="round-icon" id="copy" aria-label="复制英文" title="复制英文"><i data-i="copy"></i></button>
+            <button class="round-icon" id="exportVoice" aria-label="保存完整语音" title="保存完整语音（WAV）"><i data-i="download"></i></button>
+            <button class="round-icon" id="star" aria-label="收藏这条练习" title="收藏这条练习" aria-pressed="false"><i data-i="bookmark"></i></button>
+          </div>
+        </div>
+        <div id="player" class="player" hidden>
+          <button id="playAll" class="player-button" title="播放全部"><i data-i="play"></i><span>播放全部</span></button>
+          <div class="player-progress"><span id="playingInfo">英文和中文讲解</span><div class="track"><span></span></div></div>
+          <button id="playStop" class="round-icon" title="停止播放" aria-label="停止播放" hidden><i data-i="stop"></i></button>
+          <select id="speed" class="rate" title="切换播放语速" aria-label="播放语速">
+            <option value="0.65">0.65×</option><option value="0.8">0.8×</option><option value="1" selected>1.0×</option><option value="1.15">1.15×</option><option value="1.3">1.3×</option>
+          </select>
+        </div>
+        <div id="content" aria-live="polite"></div>
+        <div class="busy" id="busy" role="status" hidden><span class="loading-dots"><b></b><b></b><b></b></span><span id="busyLabel">正在理解这句话</span><button class="link" id="cancelCoach">取消</button></div>
+        <div class="failure" id="failure" hidden><p></p><button class="outline" id="retry"><i data-i="rotate"></i>重新生成</button></div>
+        <div id="answerFoot" hidden><i data-i="info"></i><span>本地 AI 生成。如果理解有偏差，可以补充你的本意。</span></div>
+      </article>
+    </div>
+  </section>
+  <section id="library" hidden>
+    <div class="section-title">
+      <h1 id="libTitle">练习记录</h1>
+      <button id="clearHistory" class="link"><i data-i="trash"></i>清空记录</button>
+    </div>
+    <div class="filters">
+      <label class="search"><i data-i="search"></i><input id="filterText" type="search" placeholder="搜索原句、英文或释义" maxlength="160" aria-label="搜索练习"></label>
+      <div class="chips" id="filters"></div>
+    </div>
+    <div id="items"></div>
+  </section>
+</main>
+<dialog id="settings" class="sheet">
+  <div class="dialog-head"><h2>练习设置</h2><button class="round-icon" data-close aria-label="关闭设置"><i data-i="close"></i></button></div>
+  <div class="dialog-body">
+    <h3>语音播放</h3>
+    <div class="option"><label for="accent">英文音色</label><div class="option-row"><select id="accent"><option value="2">美式女声 · 典雅</option><option value="3">美式女声 · 明亮</option><option value="1">美式女声 · 清晰</option><option value="0">美式女声 · 柔和</option></select><button class="link" id="previewVoice"><i data-i="volume"></i>试听</button></div></div>
+    <div class="option"><label for="rate">朗读语速</label><select id="rate"><option value="0.65">0.65×　跟读</option><option value="0.8">0.8×　慢速</option><option value="1">1.0×　正常</option><option value="1.15">1.15×　稍快</option><option value="1.3">1.3×　快速</option></select></div>
+    <div class="option"><label for="autoplay">自动朗读</label><select id="autoplay"><option value="all">英文和中文讲解</option><option value="en">只听英文</option><option value="off">关闭</option></select></div>
+    <h3>语音输入</h3>
+    <div class="option"><label for="autoEnd">说完后停止录音<small>也可以随时点击麦克风结束。</small></label><select id="autoEnd"><option value="1.6">停顿 1.6 秒</option><option value="2.5">停顿 2.5 秒</option><option value="4">停顿 4 秒</option><option value="0">手动结束</option></select></div>
+    <label class="option" for="review"><span>先核对识别文字<small>确认转写内容后，再发送给教练。</small></span><input id="review" class="check-switch" type="checkbox" role="switch"></label>
+    <h3>本机数据</h3>
+    <label class="option" for="save"><span>保留聊天和练习文字<small>分别保留最近 300 轮对话和 300 条练习。收藏单独保留。</small></span><input id="save" class="check-switch" type="checkbox" role="switch"></label>
+    <div class="note"><i data-i="shield"></i><div><b id="localStatus">正在准备本机模型</b><p>识别、讲解和朗读均在此电脑运行。麦克风原声仅供本次回听，不会写入记录。</p><button id="reconnect" class="link" hidden>重新启动英语教练</button></div></div>
+  </div>
+  <div class="dialog-foot"><button id="defaults" class="link">恢复默认设置</button><button class="primary small" data-close>完成</button></div>
+</dialog>
+<dialog id="editor" class="sheet">
+  <div class="dialog-head"><h2 id="editTitle">修改练习</h2><button data-close class="round-icon" aria-label="关闭编辑"><i data-i="close"></i></button></div>
+  <form id="editForm" class="dialog-body edit-form">
+    <label for="editText">原句或词语</label>
+    <textarea id="editText" rows="3" maxlength="480" spellcheck="false" placeholder="输入想练习的内容"></textarea>
+    <div class="intent-heading">
+      <label for="editContext">想表达的意思或使用场景 <small>选填</small></label>
+      <button id="dictate" type="button" class="link"><i data-i="mic"></i><span>说出本意</span></button>
+    </div>
+    <textarea id="editContext" rows="2" maxlength="160" placeholder="比如：我想说自己感到无聊，正在和朋友聊天。"></textarea>
+    <div id="dictationState" hidden><span role="status">请说出你的本意</span><button class="link" type="button" id="dictationCancel">取消录音</button></div>
+    <label for="editMode">练习方式</label>
+    <select id="editMode"><option value="auto">智能识别</option><option value="correct">英文纠正</option><option value="translate">翻成英文</option><option value="word">词语讲解</option></select>
+    <div class="edit-actions"><button type="button" class="link" data-close>取消</button><button class="primary" type="submit" id="editSubmit">开始练习</button></div>
+  </form>
+</dialog>
+<dialog id="confirm" class="sheet">
+  <div class="dialog-head"><h2 id="confirmTitle"></h2></div>
+  <div class="dialog-body"><p id="confirmCaption"></p></div>
+  <div class="dialog-foot"><button class="link" data-close>取消</button><button id="confirmYes" class="primary danger">确认删除</button></div>
+</dialog>
+<div id="notice" class="toast" role="status" hidden></div>
+<template id="sampleTemplate">
+  <button class="sample"><div class="sample-top"><span class="art-icon"></span><strong></strong><i data-i="diagonal"></i></div><p></p></button>
+</template>
+</body></html>
+

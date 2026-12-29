@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; media-src 'self' file:; img-src 'self' file:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'">
+<title>Echo 英语 · 开始使用与试听</title>
+<link rel="icon" href="app/ui/logo.svg">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#123942;--muted:#526a73;--blue:#147fca;--teal:#00786d;--rule:#dce9e7}
+body{margin:0;background:#f6fbfa;color:var(--ink);font:15px/1.7 "Segoe UI","Microsoft YaHei UI",sans-serif}
+main,header,footer{width:min(1100px,92vw);margin:auto}
+header{display:flex;align-items:center;gap:10px;padding:22px 0}
+header img{width:36px}header b{font-size:21px;letter-spacing:-.6px}
+header span{margin-left:auto;font-size:13px;color:#426962}
+.intro{display:grid;grid-template-columns:1.14fr 1fr;overflow:hidden;border-radius:26px;background:white;border:1px solid var(--rule);box-shadow:0 10px 40px #184d4110}
+.left{padding:clamp(24px,4vw,56px);align-self:center}
+label,small{font-size:13px;color:var(--muted)}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3.3vw,42px);letter-spacing:-1px;line-height:1.33;margin:8px 0 14px}h1 em{font-style:normal;color:var(--teal)}
+.eyebrow{font-size:13px;color:var(--teal);font-weight:650;letter-spacing:2px}
+p{color:var(--muted)}
+.switch{display:flex;gap:4px;padding:4px;border-radius:14px;background:#ecf4f4;margin:24px 0 22px}
+button{font:inherit;color:var(--ink);cursor:pointer;border:none;background:transparent}
+button:focus-visible,a:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+.switch button{flex:1;font-weight:600;padding:8px 6px;color:#426066;border-radius:11px;font-size:14px}
+.switch [aria-pressed=true]{background:#fff;color:var(--teal);box-shadow:0 2px 5px #1741411a}
+ol{list-style:none;margin:0;padding:0;counter-reset:idx}
+li{padding-left:36px;position:relative;margin-bottom:16px;color:var(--muted);font-size:14px}
+li:before{counter-increment:idx;content:counter(idx);position:absolute;left:0;top:1px;color:var(--teal);font:bold 13px/25px "Segoe UI",sans-serif;background:#e0f5ec;border-radius:50%;width:25px;text-align:center}
+li strong{display:block;font-size:16px;color:var(--ink);margin-bottom:1px}
+code{font-family:inherit;color:#185049;font-weight:600;overflow-wrap:anywhere}
+.stage{background:radial-gradient(ellipse at 15% 16%,#daefb8 5%,transparent 60%),linear-gradient(150deg,#a4dfca,#c0ecdf);position:relative;display:flex;justify-content:center;align-items:center;padding:28px 14px;isolation:isolate}
+.stage:before{content:"";position:absolute;inset:0;background:url(app/ui/paper.svg) center/490px;opacity:.14;z-index:-1}
+#screen{display:block;width:min(238px,90%);cursor:zoom-in;border-radius:27px;border:6px solid #173c40;overflow:hidden;box-shadow:0 15px 34px #093c3740;background:white}
+#screen.wide{width:98%;border:5px solid #173c40;border-radius:14px}
+#screen img{display:block;width:100%;height:auto}
+.guide{margin:36px 0 14px}
+.guide h2{font-size:24px;line-height:1.5}
+.guide p{font-size:14px;margin-top:5px}
+.samples{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
+.voices{display:flex;align-items:center;gap:15px;padding:18px;border:1px solid var(--rule);border-radius:18px;background:#fff}
+.voices b{font-size:16px}
+.avatar{width:54px;height:54px;background:#ffdfb4;border-radius:50%}
+.track{flex:1;min-width:0}audio{display:block;width:100%;height:38px;margin-top:8px}
+.scene{border:1px solid var(--rule);background:white;border-radius:20px;overflow:hidden;margin:16px auto 24px}
+.row{display:grid;grid-template-columns:.83fr 1.28fr 1fr;gap:18px;align-items:center;padding:17px 22px}
+.row+.row{border-top:1px solid #e7f0ef}
+.row b{font:600 17px/1.5 "Segoe UI","Microsoft YaHei",sans-serif}
+.row a{display:block;margin-top:3px;width:max-content;font-size:13px;text-decoration:none;color:var(--blue)}
+.row a:hover{text-decoration:underline}
+.row audio{margin-top:0}
+.row p{font-size:14px}
+.text-link{color:var(--teal);text-decoration:underline;text-underline-offset:4px}
+#count{padding:14px 0 0;color:var(--muted);font-size:13px}
+aside{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+aside div{background:#e7f4ef;padding:20px 22px;border-radius:18px}
+aside h3{font-size:16px;margin-bottom:6px}
+aside p{font-size:14px}
+footer{padding:21px 0 32px;font-size:13px;color:var(--muted)}
+[hidden]{display:none!important}
+@media(max-width:830px){.intro{grid-template-columns:1fr}.stage{min-height:300px}.row{grid-template-columns:1fr 1.4fr}.row audio{grid-column:span 2}.samples{grid-template-columns:1fr}.left{padding:28px}#screen.wide{max-width:638px}#screen{width:235px}.avatar{width:45px;height:45px}}
+@media(max-width:520px){header{padding:16px 2px}header span{font-size:12px}.intro{border-radius:20px}.left{padding:22px}.switch button{font-size:13px}.row,aside{grid-template-columns:1fr}.row{gap:10px;padding:16px 18px}.row audio{grid-column:1}.voices{padding:16px 12px;gap:9px}.avatar{width:40px;height:40px}.stage{padding:21px 12px}.guide{margin:24px 0 12px}}
+</style>
+</head>
+<body>
+<header><img src="app/ui/logo.svg" alt=""><b>Echo 英语</b><span>安装指南 · 语音试听</span></header>
+<main>
+<section class="intro">
+<div class="left">
+<div class="eyebrow">离线 AI 语伴</div>
+<h1>和 <em>Mia</em> 聊一句英语</h1>
+<p>说中文、英文，或者两种混着说。Mia 会用美式英语回复，再告诉你怎样说更贴近自己的本意。</p>
+<div class="switch" role="group" aria-label="选择设备">
+<button id="android" aria-pressed="true" aria-controls="mobile">一加 13 · 安卓</button>
+<button id="windows" aria-pressed="false" aria-controls="desktop">Windows 电脑</button>
+</div>
+<ol id="mobile">
+<li><strong>传一个文件到手机</strong>用数据线把同目录的 <code>Echo英语-安卓.apk</code> 复制到手机的「下载」文件夹。文件约 1.93 GB，传输前建议留出至少 6 GB 空间。</li>
+<li><strong>点安装，等首次准备完成</strong>在文件管理器中打开 APK，确认来源后安装。打开「Echo 英语」，等本地模型解包完成。手机可以独立使用，电脑可以关机。</li>
+<li><strong>点右下角蓝色麦克风</strong>第一次选择「仅在使用该应用时允许」。看到计时后说话，停顿约 2.5 秒会自动发送。也可以点红色按钮结束。</li>
+</ol>
+<ol id="desktop" hidden>
+<li><strong>打开电脑版</strong>回到本指南所在的文件夹，双击 <code>Echo英语.exe</code>。移动时保留同目录的完整 <code>app</code> 文件夹。</li>
+<li><strong>等 Mia 打招呼</strong>右下角点麦克风，或者在输入框外按空格开始录音。说完后稍停，或再按一次空格。也可以打字，按回车发送。</li>
+<li><strong>回听和跟读</strong>点语音上的播放键重听，点右边的倍速调到 0.8 倍。想练一句新的，点「给我一句英文」。</li>
+</ol>
+<div id="count">个人学习免费，聊天和语音在设备本地处理。</div>
+</div>
+<div class="stage">
+<a id="screen" href="安卓对话示例.png" target="_blank" rel="noopener" title="放大查看实际界面">
+<img id="shot" src="安卓对话示例.png" alt="Mia 把我想学 web coding 译成完整英文，点开查看实际聊天界面">
+</a>
+</div>
+</section>
+<section class="guide">
+<h2>先听听 Mia 的声音</h2>
+<p>默认使用「典雅」。想换一种声音，点聊天右上角「⋯」里的「练习设置」，找到「英文音色」。</p>
+<div class="samples">
+<div class="voices"><img class="avatar" src="app/ui/mia.svg" alt=""><div class="track"><b>美式女声 · 典雅</b><audio preload="metadata" controls aria-label="典雅女声试听" src="美式女声-典雅.wav"></audio></div></div>
+<div class="voices"><img class="avatar" src="app/ui/mia.svg" alt=""><div class="track"><b>美式女声 · 明亮</b><audio preload="metadata" controls aria-label="明亮女声试听" src="美式女声-明亮.wav"></audio></div></div>
+</div>
+</section>
+<section class="guide">
+<h2>四条消息，试试不同的练法</h2>
+<div class="scene">
+<div class="row"><div><b lang="en">I am boring.</b><a href="安卓本意纠正.png" target="_blank" rel="noopener">看本意纠正 ↗</a></div><p>让别人觉得无聊，还是自己感到无聊？听听 <span lang="en">boring</span> 和 <span lang="en">bored</span> 的区别。</p><audio controls preload="metadata" src="英文纠正-试听.wav" aria-label="试听英文纠正"></audio></div>
+<div class="row"><div><b>这个周末你想去哪里？</b><a href="安卓中文翻译.png" target="_blank" rel="noopener">看中文翻译 ↗</a></div><p>约朋友出去玩，先问问对方想去哪儿。<br><span lang="en">Where would you like to go this weekend?</span></p><audio controls preload="metadata" src="中文翻译-试听.wav" aria-label="试听中文翻成英文"></audio></div>
+<div class="row"><div><b>我想学 web coding。</b><a href="安卓对话示例.png" target="_blank" rel="noopener">看中英混说 ↗</a></div><p>把意思连起来说成一句自然的英语。<br><span lang="en">I want to learn how to build websites.</span></p><audio controls preload="metadata" src="中英混说-试听.wav" aria-label="试听中英混合翻译"></audio></div>
+<div class="row"><div><b lang="en">web coding</b><a href="安卓查词和跟读.png" target="_blank" rel="noopener">看查词和跟读 ↗</a></div><p>学习写网页和介绍职业时，用的表达有什么不同？听完还能让 Mia 再发一句例句。</p><audio controls preload="metadata" src="web-coding-试听.wav" aria-label="试听词语讲解"></audio></div>
+</div>
+</section>
+<aside>
+<div><h3>没说到你心里想的意思？</h3><p>点自己的消息下方的「精练」，再选「修改原句或补充本意」。可以直接用中文讲场合和语气。识别和 AI 讲解可能出错，建议核对专名和数字。</p></div>
+<div><h3>想像朋友一样随便聊聊？</h3><p>点「边聊边学」切换成「只聊天」。想再听英文就点语音，想看中文就点「译文」。Mia 是 AI 语伴，手机和电脑分别保存自己的聊天。</p></div>
+</aside>
+</main>
+<footer>Echo 英语 · 本地使用指南　<a class="text-link" href="使用说明.md">完整说明与常见问题</a></footer>
+<script>
+const el=id=>document.getElementById(id);
+function choose(pc) {
+  el('android').setAttribute('aria-pressed',String(!pc));
+  el('windows').setAttribute('aria-pressed',String(pc));
+  el('mobile').hidden=pc;el('desktop').hidden=!pc;
+  const picture=pc?'对话示例.png':'安卓对话示例.png';
+  el('screen').classList.toggle('wide',pc);el('screen').setAttribute('href',picture);el('shot').src=picture;
+}
+el('android').onclick=()=>choose(false);
+el('windows').onclick=()=>choose(true);
+const recordings=document.querySelectorAll('audio');
+for(const a of recordings)a.addEventListener('play',()=>{for(const b of recordings)if(b!==a)b.pause()});
+</script>
+</body>
+</html>
+

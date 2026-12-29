@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="544" height="510" viewBox="0 0 544 510">
+<g stroke="#357858" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+ <path id="star" d="M0-8Q0-1 7 0Q1 1 0 8Q-1 1-7 0Q-1-1 0-8Z"/>
+ <path id="heart" d="M0 7C-17-1-5-14 0-5C6-14 17-1 0 7Z"/>
+ <path id="leaf" d="M-13 11Q-13-9 12-13Q17 10-11 10M11-12Q9-6-16 14M-4 4v-7M1 0l6 1"/>
+ <g id="flower"><path d="M-4-6C-8-20 8-20 4-6C17-14 21 2 6 1C20 10 5 20 0 6C-4 20-20 10-6 1C-21 2-17-14-4-6Z"/><circle r="4"/></g>
+ <path id="x" d="M-3-4 3 4M3-4-3 4"/>
+ <path id="drops" d="M-3-4l-6-7M2-5l2-9m1 11 8-5"/>
+ <circle id="dot" r="2.4"/>
+</defs>
+<!-- Headphones -->
+<g transform="translate(40 42) rotate(-18)"><path d="M-21 4v-6a21 21 0 0 1 42 0v8m-38-7a17 17 0 0 1 34 0M-14 2q-12-2-10 10 1 8 11 8V2Zm28 0q12-2 10 10-1 8-11 8V2Zm-3-2h4v22h-4Zm-26 0h4v22h-4Z"/></g>
+<use href="#star" x="87" y="24"/><use href="#dot" x="79" y="64"/>
+<!-- coffee -->
+<g transform="translate(129 39) rotate(15)"><path d="M-15-8h28l-3 22q-10 6-20 0Zm27 3q17-5 9 7-4 4-10 4M-20 20q19 4 41 0M-8-14c-6-5 6-7 1-13m7 14c-4-6 7-8 2-15m6 15q5-4 3-9"/><use href="#heart" transform="scale(.7) translate(0 6)"/></g>
+<use href="#leaf" transform="translate(182 28) rotate(40) scale(.77)"/>
+<!-- book -->
+<g transform="translate(234 55) rotate(-17)"><path d="M0-15Q-9-22-24-18v34Q-9 12 0 21Q10 12 24 16v-34Q9-22 0-15v36M-19-10q8-2 14 1m-14 7q7-1 14 1m-14 6q8-2 14 1m10-15q7-3 14-2M5 5q8-3 14-2M5-1l14-2M-28-13v34l27 2q13-4 29-2v-33"/></g>
+<use href="#x" x="202" y="69"/><use href="#drops" transform="translate(276 25) rotate(40)"/>
+<!-- paper plane -->
+<g transform="translate(317 46) rotate(10)"><path d="m-26 2 52-24-11 44-15-12-9 9-2-13Zm15 4 37-28L0 10m-9 9 4-13L19-17M-31 7l-4 6m-2 6q-2 7 2 11m5 3 8-1"/></g>
+<use href="#heart" transform="translate(373 29) rotate(20) scale(.74)"/>
+<!-- globe -->
+<g transform="translate(420 47) rotate(24)"><circle r="21"/><ellipse rx="10" ry="21"/><path d="M-20 0H20M-17-12q17 6 34 0M-17 12q17-5 34 0M4-27c37 4 27 58-7 53m2-51v-4M0 27v10m-10 0h20"/></g>
+<use href="#star" x="464" y="65"/>
+<g transform="translate(500 37) rotate(-23)"><path d="M-22-10q24-14 43 0v23q-25 7-44 0Zm11 23-1 10 11-9M-12-4l5 9 6-10m3 0 5 10 6-10"/></g>
+<use href="#flower" transform="translate(19 106) scale(.85)"/>
+<!-- Message bubble -->
+<g transform="translate(78 118) rotate(13)"><path d="M-11 17C-37 7-25-22-2-21 29-23 34 14 11 16l2 11-13-9Z"/><circle cx="-11" cy="-2" r="2"/><circle cx="0" cy="-2" r="2"/><circle cx="11" cy="-2" r="2"/></g>
+<use href="#star" x="119" y="90"/><use href="#leaf" transform="translate(152 125) rotate(98)"/>
+<g transform="translate(195 106) rotate(-6)"><path d="M-8 10 10-8M-2-9q8-11 14-5t-6 14M-12 0q-12 11-6 17t18-7"/></g>
+<use href="#dot" x="241" y="100"/><use href="#x" x="124" y="149"/>
+<g transform="translate(275 125) rotate(17)"><path d="m-25 11 20-25 12 15 7-6 12 16Zm10-13 6 3 4-6 5 5 5-2"/><circle cx="14" cy="-16" r="5"/></g>
+<g transform="translate(358 111) rotate(-10)"><path d="M-14-8q-4-13-1-14l11 7q7-3 13 0l10-7q1 3-2 15 8 21-17 21-23-1-14-22Zm8 7v3M7-1v3M-5 6q3 4 6 0 2 4 5 0M-16 3l-9-1m9 6-9 3m41-7 10-2m-9 7 8 2"/></g>
+<use href="#star" x="403" y="114"/>
+<g transform="translate(456 120) rotate(18)"><path d="m-13-17 26 0 1 27q0 13-14 13t-13-13Zm5-5q7-5 15-1m-20 18h26M-2 1l4 4-7 5 5 4"/></g>
+<use href="#drops" x="502" y="100"/><use href="#heart" transform="translate(522 128) rotate(30)"/>
+<!-- camera -->
+<g transform="translate(42 192) rotate(-22)"><rect x="-23" y="-15" width="46" height="31" rx="6"/><circle r="10"/><circle r="6"/><path d="m-10-15 3-7H6l5 7m4 6h3m-40 6h11m21 0h12"/></g>
+<use href="#x" x="91" y="183"/><use href="#star" x="24" y="151"/>
+<g transform="translate(133 193) rotate(20)"><path d="M-14 9V-9L13-17V5M-14-1l27-9"/><ellipse cx="-20" cy="11" rx="6" ry="5"/><ellipse cx="7" cy="8" rx="6" ry="5"/></g>
+<use href="#flower" transform="translate(188 166) rotate(-10)"/>
+<g transform="translate(224 211) rotate(-20)"><path d="m-15-5 14 27 15-27M-16-5q-10-3-3-11 1-11 14-10 17-6 19 8 14 6 3 14Zm5 9 11 7m-6-16 11 8M7-4l-13 14M-7-17l4-3m7 6 4 1"/></g>
+<use href="#heart" transform="translate(272 184) rotate(-15) scale(.87)"/>
+<g transform="translate(326 181) rotate(-14)"><ellipse rx="24" ry="17"/><path d="M-18 11q-20 9 4 2Q20 6 33-10q1-5-9-3m-30 1 4-1m10 2 5 1M-7 11h4"/></g>
+<use href="#dot" x="355" y="215"/>
+<g transform="translate(401 182) rotate(12)"><path d="M-17-16q0-5 5-5h25q5 0 5 5v27l-10 10h-21q-5 0-5-5Zm10 23 7-16 7 16M-4 1H4m4 19-1-9h10"/></g>
+<use href="#leaf" transform="translate(463 180) rotate(-15) scale(.8)"/>
+<g transform="translate(504 210) rotate(31)"><path d="M-17-15h34l-1 27q0 6-6 6h-21q-6 0-6-6ZM-10-20v9m20-9v9M-17-6h34M-8 3l6 6 10-11"/></g>
+<!-- fruit & weather -->
+<g transform="translate(63 275) rotate(13)"><path d="M-9-11q-19-4-10 18 9 18 20 10Q19 24 22 1q3-16-17-13h-14Zm12 3q-6-14-11-14M1-14q1-13 15-11Q14-13 1-14ZM-14 2q0-7 6-7"/></g>
+<use href="#dot" x="17" y="241"/><use href="#drops" x="99" y="240"/>
+<g transform="translate(152 272) rotate(-14)"><path d="M-20 1Q-17-20 0-19T21 2Q10-5 4 1q-7-6-14 0-4-4-10 0ZM0-23v34q0 12 10 8 6-3 4-9M-9-1Q-7-13 0-19Q6-12 7-1"/></g>
+<use href="#x" x="195" y="247"/><use href="#star" x="209" y="299"/>
+<g transform="translate(283 253) rotate(-12)"><rect x="-22" y="-14" width="44" height="28" rx="3"/><path d="m-21-12 18 14q4 3 7 0l17-14M-21 13l16-12m26 12L6 1"/></g>
+<use href="#flower" transform="translate(344 274) scale(.8)"/>
+<g transform="translate(402 260) rotate(22)"><path d="M-15-14q15-9 30 0L11 18q-13 7-23 0Zm-1 6h32m-29 19h25m-14 5h3"/><use href="#heart" transform="translate(0 2) scale(.7)"/></g>
+<use href="#star" x="446" y="237"/>
+<g transform="translate(472 289) rotate(-20)"><path d="M-15 14c-17-1-13-18-2-18 1-17 26-18 29-3 15-3 20 19 5 21Z"/></g>
+<use href="#x" x="528" y="263"/>
+<!-- plant and pencil -->
+<g transform="translate(32 360)"><path d="M-13 0h26L9 17H-9ZM0-1q-1-21 15-23Q18-9 3-8m-4 6q-2-17-16-16Q-15-5-3-6"/></g>
+<use href="#star" x="23" y="310"/><use href="#heart" transform="translate(93 329) rotate(42)"/>
+<g transform="translate(130 365) rotate(30)"><path d="m-8-20 3-5H5l3 5V9L0 24-8 9ZM-8-14H8m-8 0V7m-7 2 6-2 5 4 4-2m-11 9h6"/></g>
+<use href="#dot" x="178" y="341"/>
+<g transform="translate(227 350) rotate(22)"><circle r="16"/><path d="M0-29v8m0 41v8M-28 0h8m40 0h8M-21-21l6 6m30 30 6 6M-21 21l6-6m30-30 6-6M-8 3q8 9 16 0m-14-8v2M6-5v2"/></g>
+<g transform="translate(304 340) rotate(-19)"><path d="M-21 8h42v9h-42ZM-17 7q15-26 33-17l4 18M-4 8l17-17m-3-9-7 6m-10-3q-8-1-10 3"/></g>
+<use href="#leaf" transform="translate(365 334) rotate(-35)"/>
+<g transform="translate(428 362) rotate(7)"><path d="M-18-11q0-11 9-11H9q9 0 9 11v30H-18Zm-6 14h6m36 0h6M-13 18V6q0-5 5-5H8q5 0 5 5v12M-6-9H6M-6-23q7-14 12 0"/></g>
+<use href="#drops" transform="translate(480 348) rotate(25)"/>
+<use href="#flower" x="514" y="383"/>
+<use href="#x" x="71" y="379"/><use href="#dot" x="284" y="393"/>
+<g transform="translate(54 448) rotate(-16)"><path d="M-15-12q8-8 15-1Q9-20 15-12q10 12-5 20v9H-8V8q-16-7-7-20ZM-8 13H9m-18 9H8m-14-12L-8-4l7 7 8-7-3 14"/><use href="#drops" transform="translate(0 -24) scale(.75)"/></g>
+<g transform="translate(125 444) rotate(20)"><path d="m-15 14 2-26q5-9 11 3 5-9 11-3L17 14M-14 4h9M-4 15V1Q12-7 11 8q-4 10-15 6"/></g>
+<use href="#star" x="179" y="417"/><use href="#heart" transform="translate(176 478) rotate(-18)"/>
+<g transform="translate(235 446) rotate(-25)"><rect x="-19" y="-12" width="38" height="30" rx="7"/><path d="M-9-19v11m18-11v11m-27 9h36M0-30v7m-14-4 6 3m22-3-6 3M-8 7h16"/></g>
+<use href="#leaf" transform="translate(307 454) rotate(70) scale(.78)"/>
+<g transform="translate(356 410) rotate(-14)"><path d="M-19-7h24v23h-24Zm6 7h13M-13 6h8m10 5h13V-9q-9-10-24-3"/></g>
+<use href="#star" x="372" y="477"/><use href="#dot" x="338" y="490"/>
+<g transform="translate(443 449) rotate(17)"><path d="m-6 13-17-25 19 7 20-12 7 10-20 9 3 14-6 4Zm-5-8-8 9m10-2-6 8"/></g>
+<g transform="translate(507 457) rotate(-19)"><path d="M-17 10Q-14-3-8-6q0-18 10-17 7 1 3 15 7-12 14-6 5 8-9 14 9 13-8 21-12 3-19-11Zm15 4q3 3 6 0m-10-4v1m11-1v1"/></g>
+<use href="#dot" x="105" y="491"/><use href="#x" x="274" y="488"/><use href="#star" x="454" y="494"/><use href="#dot" x="521" y="325"/>
+</g></svg>

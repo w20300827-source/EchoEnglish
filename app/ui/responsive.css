@@ -1,0 +1,180 @@
+body:has(dialog[open]) {overflow:hidden}
+.sheet {padding:0;color:var(--ink);width:min(472px,93vw);border:0;border-radius:22px;max-height:min(90vh,815px);box-shadow:0 18px 72px #143d3536;overflow:auto}
+.sheet::backdrop {background:#102c2c51;backdrop-filter:blur(4px)}
+.sheet[open] {display:flex;flex-direction:column;animation:up .17s ease-out}
+@keyframes up {from {opacity:.1;transform:translateY(7px)}}
+.dialog-head,.dialog-foot {padding:18px 25px;flex:none}
+.dialog-head {border-bottom:1px solid var(--line)}
+.dialog-head h2 {font-size:19px}
+.dialog-body {padding:8px 25px 16px;overflow-y:auto}
+.dialog-body h3 {font-size:13px;font-weight:650;color:var(--teal);margin:21px 0 5px}
+.dialog-body h3:first-child {margin-top:12px}
+.dialog-foot {border-top:1px solid var(--line)}
+.option {min-height:55px;gap:10px;font-size:14px;padding:10px 0}
+.option+.option {border-top:1px solid #edf2f1}
+label.option {cursor:pointer}
+.option small {color:var(--muted);display:block;margin-top:3px;line-height:1.5;font-size:12px}
+.option-row {gap:10px}
+.option-row .link {color:var(--teal);font-size:13px}
+select,.edit-form textarea {border:1px solid #dce7e5;background:#fafcfb;color:#304b4b;border-radius:10px;padding:7px 10px;font-size:14px}
+option {background:white}
+.note {display:flex;gap:9px;color:#35665d;background:#edf8f5;border-radius:12px;font-size:13px;line-height:1.6;padding:14px;margin:12px 0 2px}
+.note i {margin-top:2px;width:17px;height:17px}
+.note p {margin-top:3px;color:#557a71}
+.note .link {color:var(--deep);font-size:13px;text-decoration:underline;text-underline-offset:4px}
+.edit-form {display:flex;flex-direction:column;padding-bottom:22px}
+.edit-form label {font-weight:600;margin:17px 0 8px;font-size:14px}
+.edit-form small {color:var(--muted);margin-left:4px;font-weight:400}
+.intent-heading,#dictationState {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 9px}
+.intent-heading {margin:12px 0 6px}
+.intent-heading label {margin:0}
+#dictate,#dictationCancel {font-size:13px;color:var(--teal);font-weight:600}
+#dictate[data-state=recording] {color:#af482d}
+#dictationState {color:#4c7772;font-size:13px;margin-top:5px}
+.edit-form textarea {resize:vertical;min-height:68px;line-height:1.7;font-size:15px;padding:11px}
+.edit-form select {min-height:41px}
+.edit-actions {justify-content:flex-end;gap:24px;margin-top:22px}
+#confirm {width:min(390px,92vw)}
+#confirm .dialog-head {border:0;padding-top:24px;padding-bottom:6px}
+#confirmCaption {font-size:14px;color:#536c68;line-height:1.75;margin-bottom:4px}
+.danger {background:#be4836}
+.danger:hover {background:#a43d2d}
+.toast {position:fixed;z-index:20;left:50%;transform:translateX(-50%);bottom:28px;padding:12px 21px;border-radius:14px;max-width:min(480px,90vw);width:max-content;color:white;background:#143c38ef;box-shadow:0 5px 20px #17423f24;font-size:14px;text-align:center;pointer-events:none}
+@media (min-width:1450px) and (min-height:890px) {
+  .top-inner {width:min(1220px,88%)}
+  main {width:min(1140px,88%);margin-top:48px}
+  .hero {height:500px}
+  .sample {min-height:141px;padding:20px 22px}
+  .examples-heading {margin-top:40px}
+}
+@media (max-height:775px) {
+  .top-inner {height:65px}
+  main {margin-top:22px}
+  .hero {height:clamp(345px,54.5vh,418px);padding-top:31px}
+  .intro h1 {font-size:30px}
+  .intro p {margin-top:7px;font-size:14.5px}
+  .recorder {--m:clamp(78px,12.8vh,102px)}
+  .compose {margin-bottom:25px;min-height:56px;padding-block:6px}
+  .examples-heading {margin:21px 1px 12px}
+  .sample {padding:15px 16px;gap:10px}
+  .hints {margin-top:19px}
+  .answer {padding-top:18px}
+  .answer-block {padding:14px 0}
+  .section-title {margin-bottom:15px}
+}
+@media(max-height:660px) and (min-width:761px) {
+  .top-inner {height:59px}
+  main {margin-top:16px;padding-bottom:12px}
+  .hero {height:clamp(302px,54.5vh,355px);padding-top:23px}
+  .intro h1 {font-size:28px}
+  .intro p {font-size:14px;margin-top:5px}
+  .recorder {--m:78px}
+  .rec-status {font-size:14px}
+  .compose {margin-bottom:20px;min-height:50px;padding:5px 8px 5px 16px}
+  #send {width:37px;height:37px}
+  .examples-heading {margin:16px 1px 9px}
+  .examples-heading h2 {font-size:17px}
+  .sample {padding:12px 14px;gap:7px;border-radius:14px}
+  .sample p,.sample p[lang=en] {font-size:14px}
+  .hints {margin-top:15px}
+}
+@media(max-width:975px) {
+  .top-inner,main {width:93%}
+  .brand img {width:36px;height:36px;margin-right:7px}
+  .brand {font-size:25px}
+  .brand b {font-size:16px}
+  .tools {gap:11px}
+  nav {gap:20px}
+  nav button {font-size:14px}
+  .config span {display:none}
+  .hero-art {background-size:auto 100%;background-size:100% 100%}
+  #autoToggle {right:14px;top:13px;font-size:12px;padding:6px 9px}
+  .examples {gap:11px}
+  .sample {padding:14px 12px}
+  .sample-top {gap:7px}
+  .sample p {font-size:14px}
+  .sample p[lang=en] {font-size:16px}
+  .compose {width:80%;gap:13px}
+  .lesson-layout {gap:14px;grid-template-columns:minmax(222px,.75fr) minmax(0,1.65fr)}
+  .original-inner {padding:15px}
+  .answer {padding-inline:20px}
+}
+@media(max-width:760px) {
+  .top-inner {grid-template-columns:auto 1fr auto;height:64px}
+  .brand img {width:34px;height:34px;margin-right:4px}
+  .brand {font-size:23px}
+  .brand b,.config span,.tools .divider,nav button i[data-i] {display:none}
+  .tools {gap:16px}
+  nav {justify-content:center;gap:19px}
+  .engine span:last-child {display:none}
+  .engine {width:16px}
+  main {margin-top:18px}
+  #autoToggle {top:12px;right:12px;padding:5px 9px}
+  .hero {height:clamp(378px,54vh,465px);padding-top:54px;border-radius:22px}
+  .hero-art {background-size:118% 100%}
+  .intro h1 {font-size:27px}
+  .intro p {margin-top:6px;font-size:14px}
+  .wave {width:115px;gap:3px}
+  .compose {width:91%;min-height:53px;padding:6px 7px 6px 13px;gap:10px}
+  #modeBtn {font-size:13px;gap:4px}
+  #send {width:38px;height:38px}
+  .compose textarea {font-size:14px}
+  .examples {grid-template-columns:1fr 1fr;gap:12px}
+  .sample {gap:9px;padding:14px 17px}
+  .sample p {font-size:14px}
+  .examples-heading {margin:21px 1px 13px}
+  .hints {flex-wrap:wrap;gap:10px 16px}
+  .lesson-layout {display:flex;flex-direction:column}
+  .lesson-layout>* {width:100%}
+  .original {display:flex}
+  .aside-art {width:116px;min-height:138px;flex:none;gap:16px;font-size:13px}
+  .original-inner {flex:1;min-width:0;padding:15px 17px}
+  .compact {--m:54px}
+  .original-text {font-size:16px;margin:6px 0 10px}
+  .context-line {margin:3px 0 9px}
+  .original-inner .outline {width:auto;min-height:29px;font-size:13px;padding:6px 9px}
+  .mode-change {display:inline-block;margin:3px 0 0 7px}
+  .filters {gap:10px}
+  .search {width:100%}
+  .item {padding:14px;gap:6px}
+  .item .actions {flex-direction:column}
+  .item .round-icon {height:29px;width:29px;font-size:14px}
+}
+@media(max-width:520px){
+  .top-inner {height:94px;grid-template-columns:1fr auto;grid-template-rows:53px 41px}
+  .brand img {margin-right:7px}
+  .brand b,.tools .engine span:last-child {display:inline}
+  .engine {width:auto}
+  nav {grid-area:2/1/3/3;justify-content:space-around}
+  nav button i[data-i] {display:inline-flex;font-size:14px}
+  .hero {padding-top:52px;height:389px}
+  .hero-art {background-size:123% 100%}
+  .intro {padding:0 14px}
+  .intro h1 {font-size:24px}
+  .intro p {font-size:13px}
+  .recorder {--m:83px}
+  .wave {width:74px;gap:2px;overflow:hidden}
+  .wave b {min-width:1.3px}
+  .rec-status {font-size:14px}
+  #modeBtn i:first-child {display:none}
+  .compose {padding-left:9px;gap:7px;width:94%}
+  .compose textarea {font-size:13px}
+  .compose .round-icon {width:28px;margin-inline:-3px}
+  .sample {padding:13px 11px}
+  .sample-top strong {font-size:14px}
+  .sample-top .art-icon {width:28px;height:28px}
+  .sample-top>i {width:14px}
+  .hints span {display:none}
+  .answer {padding:16px 15px}
+  .player {gap:7px;padding:10px}
+  .player-button {min-width:94px;font-size:13px;padding:9px}
+  .answer-kind {gap:4px;font-size:14px}
+  #verdict {padding:3px 6px;margin:0}
+  .aside-art {width:92px}
+  .option-row {gap:4px}
+  .dialog-head,.dialog-body,.dialog-foot{padding-inline:18px}
+  .dialog-body h3 {margin-top:12px}
+  .chips button {font-size:13px;padding:6px 7px}
+}
+@media (prefers-reduced-motion:reduce) {* {transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+

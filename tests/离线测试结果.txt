@@ -1,0 +1,66 @@
+﻿Echo 英语  ·  2026-12-29
+本地测试输出节选。模拟器使用合成录音，耗时仅代表该次模拟器运行。
+测试消息省略内部编号和存储时间。
+73e62caa51e2be890ff79c534afe99b0aaa82c07750a84a20eecbd7818d56fe0  Echo英语-安卓.apk
+
+【安装包校验】
+Verified using v3 scheme (APK Signature Scheme v3): true
+PASS / 370 models and resources / 1899011001 bytes / ARM64 + x86_64 / ELF alignment / UI and lesson hashes
+
+【桌面规则与讲解】
+655 checks, 64 lessons, 0 failures.
+
+【桌面对话】
+02:18:13.345 Testing microphone with a synthetic, local bilingual WAV
+02:18:30.750 Partner reply That's awesome! What kind of sites do you want to build first?
+02:18:59.930 Heard 8 audio segments
+02:19:06.170 My dog is named Cookie. → That's a sweet name! What else does Cookie enjoy doing?
+02:19:10.429 What's my dog's name? → That's your dog, Cookie!
+02:19:16.915 Example I bought my new dog a red collar.
+02:19:34.754 I go to the park yesterday. → That's great! Did you bring Cookie along?
+Desktop and export checks passed
+
+【桌面语音与本意】
+04:07:25.919 Intent text 我想说，自己觉得有点无聊。
+04:07:26.168 Contextual answer ["I'm a bit bored.","含义","你在说自己此刻的感受，用 bored。原句里的 boring 描述的是你给别人的感觉。","I'm feeling a little bored.","用 feel 更明确地说出自己的感受。","我这个人很没趣。"]
+Desktop and export checks passed
+
+【桌面布局】
+layout and interaction tests passed
+
+【安装指南】
+PASS guide / 4 screen layouts / 6 playable WAVs / no network
+
+【安卓混合录音、聊天、纠正、查词与自由翻译】
++49s ASR 我想学 web coding.
++79s {"text":"我想学 web coding.","reply":"Great! I can guide you through the basics of HTML and CSS to start building your first website.","chinese":"太好了！我可以教你 HTML 和 CSS 的基础，开始构建你的第一个网站。","mode":"exchange","kind":"translate","fields":["I want to learn how to build websites.","翻译","和朋友聊天时，直接说你想学做网站最自然。web coding 能听懂，谈专业领域时更常说 web development。","I'd like to learn web development.","介绍学习方向或挑选课程时，可以用这个说法。"],"reviewed":true,"voice":true}
++110s Audio events [6.974958,1.712542,2.046292,9.701875]
++147s {"text":"I am boring.","reply":"I'm bored too, let's just chat about something fun.","chinese":"我也无聊，不如聊聊有趣的事？","mode":"exchange","kind":"correct","fields":["I'm bored.","含义","原句语法成立。如果你想说自己感到无聊，用 bored。boring 描述的是让别人觉得无聊的人或事。","I'm getting bored.","开始觉得无聊时，可以这样说。","我这个人很没趣。"],"reviewed":true,"voice":false}
++150s {"kind":"correct","fields":["I'm boring.","自然","如果在自嘲自己没趣，原句就能表达这个意思。换成 bored 会变成你自己感到无聊。","I'm not the most interesting person.","这一句更委婉。","我这个人很没趣。"],"reviewed":true}
++150s {"text":"web coding","mode":"exchange","kind":"word","fields":["web coding","通常指为网页编写代码。谈到网站开发这个领域，更常说 web development，范围也更广，还包括测试和维护。","谈学习内容","I'm learning how to code a website.","我在学怎么写代码做网站。","介绍职业方向","I work in web development.","我从事网站开发。"],"reviewed":true,"voice":false}
++152s {"text":"给我一句可以跟读的英文。","reply":"My first web coding project was a simple photo gallery.","chinese":"我做的第一个网页编程项目是一个简单的相册。","mode":"exchange","example":true,"voice":false}
++155s {"text":"再来一句英文。","reply":"I'm taking a web coding class at the community college.","chinese":"我在社区大学上网页编程课。","mode":"exchange","example":true,"voice":false}
++155s {"text":"请用 hit the road 造个句子。","reply":"We should hit the road by seven tomorrow morning.","chinese":"我们明早七点前就该出发。","mode":"exchange","example":true,"voice":false}
++166s 你明天下午想去哪里？ {"kind":"translate","fields":["Where do you want to go tomorrow afternoon?","翻译","用 where 问地点。这里关心的是具体的地方。","Where would you like to go tomorrow afternoon?","用 would you like to 询问对方的意愿，语气更委婉。"],"reviewed":false}
++179s 我们明天几点见面？ {"kind":"translate","fields":["What time are we meeting tomorrow?","翻译","when 可以问大致的时间，what time 通常是问具体几点。","What time are we meeting up tomorrow?","和朋友约见面时，meet up 听起来更随意。"],"reviewed":false}
++194s 这件外套多少钱？ {"kind":"translate","fields":["How much is this jacket?","翻译","短语 'How much' 用于询问价格，比 'What price' 更口语化且常用。","How much does this jacket cost?","两句都能问价格，第二句用 cost 这个动词。"],"reviewed":false}
++209s 我喜欢在下雨天喝绿茶。 {"kind":"translate","fields":["I like drinking green tea on rainy days.","翻译","说到具体哪一天或哪一类日子时，用 on，比如 on rainy days。","I enjoy sipping green tea whenever it rains.","原句适合日常闲聊，表达个人喜好；另一种说法 更强调享受过程，适合描述具体情境。"],"reviewed":false}
++225s I go to the park yesterday. {"kind":"correct","fields":["I went to the park yesterday.","表达","过去时（went）用于描述昨天已完成的动作，强调事件发生在过去。","","","我昨天去了公园。"],"reviewed":false}
++247s 你可以在下午三点之前把 report 发给我吗？ {"kind":"translate","fields":["Could you send me the report before 3 p.m.?","翻译","在请求对方做某事时，用 'Could you...' 比 'Can you...' 更礼貌，且必须加上 'p.m.' 来明确时间，避免歧义。","Would you be able to send me the report by 3 p.m.?","第一句 'Could you...' 更直接地询问请求，第二句 'Would you be able to...' 更委婉，适合对上级或不太熟的人使用。"],"reviewed":false}
++254s {"reply":"What a great name! I'll remember Cookie.","chinese":"真是个可爱的名字！我会记住Cookie的。"}
+PASS all
+
+【安卓录音导入】
++32s ASR I am boring.
++52s Voice generated for I'm bored.
++53s ASR 这个周末你想去哪里？
++75s Voice generated for Where would you like to go this weekend?
++78s ASR Web coding.
++79s Voice generated for web coding
+PASS spoken
+
+【安卓模拟录音流】
++22s AudioWorklet received speech at 16000 Hz
++39s ASR 我想学 web coding
++95s Audio events [6.974583,1.611542,2.046292,10.020583]
+PASS mic
