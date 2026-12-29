@@ -1,8 +1,9 @@
+<p align="center"><strong>简体中文</strong> · <a href="README.en.md">English</a></p>
 <p align="center"><img src="app/ui/logo.svg" width="74" alt=""></p>
 <h1 align="center">Echo English · Echo 英语</h1>
 <p align="center">用中文、英语或两种语言混着说，听 Mia 用自然的美式英语接话。</p>
-<p align="center">An offline English conversation partner for Mandarin speakers on Android and Windows.</p>
-<p align="center"><a href="使用说明.md">使用指南</a> · <a href="构建说明.md">Build from source</a> · <a href="tests/验证记录.md">实测记录</a></p>
+<p align="center"><strong><a href="https://github.com/w20300827-source/EchoEnglish/releases/download/v1.0.3/EchoEnglish-1.0.3.apk">下载安卓 APK · 1.0.3 · 1.93 GB</a></strong> · <a href="https://github.com/w20300827-source/EchoEnglish/releases/download/v1.0.3/EchoEnglish-1.0.3.apk.sha256">SHA-256</a></p>
+<p align="center"><a href="使用说明.md">使用指南</a> · <a href="构建说明.md">从源码构建</a> · <a href="tests/验证记录.md">实测记录</a></p>
 
 <p align="center">
   <img src="安卓对话示例.png" width="30%" alt="中英混说转成英文">
@@ -42,19 +43,19 @@
 
 第一条命令可独立执行，无需下载模型。安卓构建、签名和离线测试步骤见[构建说明](构建说明.md)。只想看效果，可以下载源码后在本地打开 [开始使用.html](开始使用.html)。
 
-### How it works
+### 工作原理
 
-| Layer | Android | Windows |
+| 功能 | Android | Windows |
 | --- | --- | --- |
-| Speech recognition | X-ASR | Qwen3-ASR 0.6B |
-| Local conversation | Qwen3.5 2B · JNI | Qwen3.5 4B · loopback |
-| Speech synthesis | Kokoro + Piper | Kokoro + Piper |
-| Interface | WebView | WebView2 |
+| 语音识别 | X-ASR | Qwen3-ASR 0.6B |
+| 本地对话 | Qwen3.5 2B · JNI | Qwen3.5 4B · 本机回环 |
+| 语音合成 | Kokoro + Piper | Kokoro + Piper |
+| 界面 | WebView | WebView2 |
 
-Both clients share the [chat interface](app/ui) and [reviewed examples](app/lessons.json). The [Android](android/java/Guide.java) and [Windows](src/Details.cs) implementations check details such as time, destination and who sends a message to whom. Generated explanations and transcripts can still be wrong.
+两端共用[聊天界面](app/ui)和[精选例句](app/lessons.json)。[安卓](android/java/Guide.java)和 [Windows](src/Details.cs) 会核对时间、目的地、谁给谁发送消息等细节。转写和讲解仍可能出错。
 
 ## 验证范围与依赖
 
-655 项规则检查通过。安卓 1.0.3 在 Android 14 x86_64 模拟器上完成飞行模式测试，语音输入使用合成样本。ARM64 已检查二进制格式和对齐，尚未在一加 13 真机实测。[查看测试输出](tests/离线测试结果.txt)
+655 项规则检查通过。安卓 1.0.3 在 Android 14 x86_64 模拟器上完成飞行模式测试，语音输入使用合成样本。ARM64 已检查二进制格式和对齐，尚未在安卓真机实测。[查看测试输出](tests/离线测试结果.txt)
 
 模型权重、语音数据和第三方组件有独立许可。中文音色涉及非商业使用限制。打包分发前请阅读 [Android 组件说明](android/NOTICE.md) 和 [Windows 组件说明](app/licenses/第三方说明.md)。

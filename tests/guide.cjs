@@ -18,7 +18,10 @@ const {chromium}=require('playwright');
     const media=await page.evaluate(()=>[...document.querySelectorAll('audio')].map(a=>({name:a.getAttribute('src'),duration:a.duration,error:a.error?.message})));
     console.log(media);
     assert(media.length===6&&media.every(a=>a.duration>1&&!a.error));
-    for(const href of await page.locator('a').evaluateAll(links=>links.map(e=>e.getAttribute('href'))))assert(fs.existsSync(path.join(root,href)),href);
+    for(const href of await page.locator('a').evaluateAll(links=>links.map(e=>e.getAttribute('href')))){
+      if(href==='https://github.com/w20300827-source/EchoEnglish/releases/download/v1.0.3/EchoEnglish-1.0.3.apk')continue;
+      assert(fs.existsSync(path.join(root,href)),href);
+    }
     const snap=async(name,width)=>{
       await page.setViewportSize({width,height:940});
       await page.evaluate(async()=>{await document.getElementById('shot').decode();});
